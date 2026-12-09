@@ -1,1 +1,1589 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>DRAMAVERSE PLAY — configuração</title><body style="font-family:system-ui;background:#3a1e36;color:white;padding:2rem"><h1>DRAMAVERSE PLAY</h1><p>Preparando a hospedagem. A publicação precisa ativar o servidor do aplicativo antes de receber conteúdo.</p></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050507" />
+  <title>DoramaVerse Play</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #111116;
+      --card: #16161d;
+      --input: #1e1e27;
+      --gold: #f5b82e;
+      --gold-dark: #d99b16;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+    .shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* PÁGINA INICIAL (ESTILO 44126.jpg) */
+    .home-view {
+      flex: 1;
+      padding: 12px 14px 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 0.86rem;
+      width: 100%;
+      outline: none;
+    }
+    .vip-crown-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(245, 184, 46, 0.14);
+      border: 1px solid rgba(245, 184, 46, 0.45);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tabs-strip {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .tabs-strip::-webkit-scrollbar { display: none; }
+    .tab-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      cursor: pointer;
+      padding-bottom: 6px;
+      position: relative;
+    }
+    .tab-link.active {
+      color: #fff;
+    }
+    .tab-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -9px;
+      height: 2.5px;
+      background: var(--gold);
+      border-radius: 99px;
+    }
+    .genre-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .genre-strip::-webkit-scrollbar { display: none; }
+    .genre-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .genre-pill.active {
+      background: rgba(245, 184, 46, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .continue-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .banner-cover {
+      width: 48px;
+      height: 64px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2b1947, #591c48);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .banner-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .gold-ver-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold);
+      color: #111;
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .title-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .title-card-poster {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(160deg, #1d1833, #0d0d14);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .title-card-poster img { width: 100%; height: 100%; object-fit: cover; }
+    .poster-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(5, 5, 7, 0.8);
+      border: 1px solid var(--border);
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .title-card-body {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* PLAYER VERTICAL PARA VOCÊ (ESTILO 44128.jpg / 44125.jpg) */
+    .player-view {
+      position: relative;
+      flex: 1;
+      min-height: calc(100dvh - 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #050507;
+      overflow: hidden;
+    }
+    .player-view.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      min-height: 100dvh;
+      width: 100vw;
+      height: 100dvh;
+    }
+    .media-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .player-view.ratio-16-9 .media-stage {
+      aspect-ratio: 16 / 9;
+      max-height: 44dvh;
+      margin: auto 0;
+    }
+    .media-stage iframe.yt-frame {
+      position: absolute;
+      top: -14%;
+      left: -14%;
+      width: 128%;
+      height: 128%;
+      border: 0;
+    }
+    .media-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+    .player-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(5,5,7,0.72) 0%, rgba(5,5,7,0.08) 30%, rgba(5,5,7,0.3) 58%, rgba(5,5,7,0.96) 94%);
+    }
+    .player-top-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      gap: 8px;
+    }
+    .round-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(24, 24, 32, 0.8);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .pill-top-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(24, 24, 32, 0.84);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .app-watermark {
+      position: absolute;
+      top: 60px;
+      left: 14px;
+      z-index: 10;
+      pointer-events: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(12, 12, 18, 0.72);
+      border: 1px solid var(--border);
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .empty-ep-center {
+      position: relative;
+      z-index: 10;
+      margin: auto 24px;
+      padding-right: 46px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+    .side-rail {
+      position: absolute;
+      right: 12px;
+      bottom: 242px;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+    .rail-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rail-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(28, 28, 36, 0.82);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.08rem;
+    }
+    .player-bottom-area {
+      position: relative;
+      z-index: 10;
+      padding: 0 12px 74px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .series-box-card {
+      background: rgba(16, 16, 22, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ver-agora-row {
+      display: grid;
+      grid-template-columns: 1fr 46px;
+      gap: 8px;
+    }
+    .btn-ver-agora {
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #282834;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-next-gold {
+      height: 42px;
+      border-radius: 11px;
+      border: none;
+      background: var(--gold);
+      color: #111;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .bottom-tools-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-autoplay {
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: none;
+      background: var(--emerald);
+      color: #052016;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .btn-autoplay.off {
+      background: #2a2a36;
+      color: #d1d5db;
+    }
+    .btn-keep-video {
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: none;
+      background: var(--gold);
+      color: #161003;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* MODAIS CENTRAIS VIP E ÁREA DO CRIADOR (ESTILO 44129.jpg e 44127.jpg) */
+    .center-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(4, 4, 6, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .center-modal-backdrop.active { display: flex; }
+    .center-modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #14141b;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+    .modal-input {
+      width: 100%;
+      background: #0d0d12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .modal-gold-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: var(--gold);
+      color: #111116;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* TELA CHEIA MAIS VOCÊ / PAINEL COMPLETO DO CRIADOR */
+    .fullscreen-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: #0a0a0f;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px 14px 48px;
+      gap: 12px;
+    }
+    .fullscreen-sheet.active { display: flex; }
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .panel-box input, .panel-box select, .panel-box textarea {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 0.84rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .btn-sm-gold {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold);
+      color: #111;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .btn-sm-dark {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .btn-sm-red {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(239,68,68,0.4);
+      background: rgba(239,68,68,0.16);
+      color: #fca5a5;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* Mini-player flutuante "Ficar para Continuar" */
+    .mini-float {
+      position: fixed;
+      right: 12px;
+      bottom: 72px;
+      z-index: 140;
+      width: 142px;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+    }
+    .mini-float.active { display: flex; }
+    .mini-float-slot {
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      background: #000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* BARRA INFERIOR DE 5 ITENS (Página, Para você, Minha, Instalar, Perfil) */
+    .bottom-nav-5 {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 80;
+      background: rgba(11, 11, 16, 0.98);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(7px + env(safe-area-inset-bottom));
+    }
+    .nav5-btn {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 2px;
+      cursor: pointer;
+    }
+    .nav5-btn.active { color: var(--gold); }
+    .nav5-ico { font-size: 1.05rem; line-height: 1.1; }
+
+    .toast-msg {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 250;
+      background: #1e1c29;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: none;
+    }
+    .toast-msg.show { display: block; }
+  </style>
+</head>
+<body>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <!-- Mini-player flutuante "Continuar" -->
+  <div id="miniFloat" class="mini-float">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:#0a0a0f;font-size:0.65rem;font-weight:800;">
+      <span>CONTINUAR</span>
+      <button onclick="closeMiniFloat()" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button>
+    </div>
+    <div id="miniFloatSlot" class="mini-float-slot"></div>
+    <button onclick="expandMiniFloat()" style="border:none;background:var(--gold);color:#111;font-weight:900;font-size:0.7rem;padding:5px;cursor:pointer;">Ampliar</button>
+  </div>
+
+  <!-- MODAL VIP (ESTILO 44129.jpg) -->
+  <div id="vipModal" class="center-modal-backdrop" onclick="if(event.target===this)closeVipModal()">
+    <div class="center-modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;color:var(--gold);">
+          <span>👑</span><span>Acesso Exclusivo VIP</span>
+        </div>
+        <button onclick="closeVipModal()" style="background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:#d1d5db;line-height:1.45;">
+        Os primeiros 5 episódios são grátis! Introduza o seu código exclusivo para desbloquear os restantes episódios.
+      </p>
+      <input id="vipCodeInput" class="modal-input" type="text" placeholder="EX: VIP2026" />
+      <button class="modal-gold-btn" onclick="redeemVip()">Desbloquear Agora</button>
+      <div id="vipModalStatus" style="font-size:0.76rem;color:#34d399;text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL ÁREA DO CRIADOR (ESTILO 44127.jpg) -->
+  <div id="creatorGateModal" class="center-modal-backdrop" onclick="if(event.target===this)closeCreatorGate()">
+    <div class="center-modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;color:var(--gold);">
+          <span>🔒</span><span>Área do Criador</span>
+        </div>
+        <button onclick="closeCreatorGate()" style="background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:#d1d5db;line-height:1.45;">
+        Introduza o código do criador (padrão: 1234) para gerir títulos e episódios.
+      </p>
+      <input id="creatorPinInput" class="modal-input" type="password" placeholder="Código do Criador" />
+      <button class="modal-gold-btn" onclick="enterCreatorPanel()">Entrar no Painel</button>
+    </div>
+  </div>
+
+  <!-- GAVETA DE EPISÓDIOS -->
+  <div id="episodesModal" class="center-modal-backdrop" onclick="if(event.target===this)closeEpisodesModal()">
+    <div class="center-modal-card" style="max-height:80dvh;overflow-y:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong id="epModalHeader">Episódios</strong>
+        <button onclick="closeEpisodesModal()" style="background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div id="epModalList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- MAIS VOCÊ EM TELA CHEIA / PAINEL COMPLETO DO CRIADOR -->
+  <section id="maisVoceSheet" class="fullscreen-sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <strong style="font-size:1.05rem;color:var(--gold);">Mais Você & Painel do Criador</strong>
+      <button class="btn-sm-dark" onclick="closeMaisVoceSheet()">Fechar</button>
+    </div>
+
+    <!-- Curtir e Comentar nas publicações -->
+    <div class="panel-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div id="mvPostName" style="font-weight:900;font-size:0.9rem;">Publicação</div>
+          <div id="mvPostMeta" style="font-size:0.74rem;color:var(--muted);"></div>
+        </div>
+        <button id="mvLikeButton" class="btn-sm-gold" onclick="likeCurrent()">♡ 0</button>
+      </div>
+      <div id="mvCommentsBox" style="display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto;"></div>
+      <div style="display:flex;gap:6px;">
+        <input id="mvNameInput" type="text" placeholder="Nome" style="max-width:95px;" />
+        <input id="mvTextInput" type="text" placeholder="Comentar na publicação..." />
+        <button class="btn-sm-gold" onclick="postComment()">Enviar</button>
+      </div>
+    </div>
+
+    <!-- Capas, Tipo, Gênero e Descrição -->
+    <div class="panel-box">
+      <strong>1 & 2. Capas, Tipo, Gênero e Conteúdo</strong>
+      <select id="crSelectTitle" onchange="loadCreatorFields()"></select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <select id="crTypeSelect"></select>
+        <select id="crGenreSelect"></select>
+      </div>
+      <input id="crTitleInput" type="text" placeholder="Título" />
+      <textarea id="crDescInput" placeholder="Descrição" style="min-height:60px;"></textarea>
+      <input id="crCoverInput" type="text" placeholder="URL da Capa" />
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="btn-sm-gold" onclick="createNewTitle()">+ Novo Título</button>
+        <button class="btn-sm-dark" onclick="saveTitleAndCover()">Salvar / Trocar Capa</button>
+        <button class="btn-sm-red" onclick="clearTitleCover()">Excluir Capa</button>
+        <button class="btn-sm-red" onclick="removeTitle()">Excluir Título</button>
+      </div>
+    </div>
+
+    <!-- Episódios -->
+    <div class="panel-box">
+      <strong>3. Episódios & Vídeos</strong>
+      <div style="display:flex;gap:8px;">
+        <input id="crQtyInput" type="number" min="1" max="300" value="6" />
+        <button class="btn-sm-dark" onclick="setEpisodesQty()">Definir Qtd.</button>
+      </div>
+      <select id="crEpSelect" onchange="loadEpisodeFields()"></select>
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;">
+        <input id="crEpNumInput" type="number" min="1" value="1" />
+        <input id="crEpTitleInput" type="text" placeholder="Título do episódio" />
+      </div>
+      <input id="crEpUrlInput" type="text" placeholder="Link do vídeo (YouTube ou MP4)" />
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="btn-sm-gold" onclick="saveEpisode()">Salvar / Trocar Vídeo</button>
+        <button class="btn-sm-dark" onclick="addEpisode()">+ Adicionar Episódio</button>
+        <button class="btn-sm-red" onclick="deleteEpisodeVideo()">Excluir Vídeo</button>
+      </div>
+    </div>
+
+    <!-- Códigos VIP Individuais -->
+    <div class="panel-box">
+      <strong>4. Códigos VIP Individuais</strong>
+      <input id="vipPersonName" type="text" placeholder="Nome da pessoa / cliente" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="vipValidDays" type="number" min="1" max="3650" value="30" placeholder="Validade (dias)" />
+        <select id="vipAccessScope"></select>
+      </div>
+      <button class="btn-sm-gold" onclick="generateVipCode()">+ Gerar Código VIP Individual</button>
+      <div id="vipListBox" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+
+    <!-- Controle do Criador & Reprodução Automática -->
+    <div class="panel-box">
+      <strong>5 & 7. Publicação no Ar & Reprodução Automática</strong>
+      <div id="publishControlList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+        <span style="font-size:0.82rem;font-weight:700;">Passar automaticamente para o próximo</span>
+        <button id="crAutoToggle" class="btn-sm-gold" onclick="toggleAutoPlay()">Ativado</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
+    <!-- ABA 1: PÁGINA (CATÁLOGO E PESQUISA ESTILO 44126.jpg) -->
+    <main id="pageHome" class="home-view">
+      <div class="search-header">
+        <div class="search-box">
+          <span style="color:var(--muted);">🔍</span>
+          <input id="searchInput" type="text" placeholder="Pesquisar dorama, novela ou série..." oninput="renderHome()" />
+        </div>
+        <button class="vip-crown-btn" onclick="openVipModal()">👑 VIP</button>
+      </div>
+
+      <div id="topTabsStrip" class="tabs-strip"></div>
+      <div id="genreFilterStrip" class="genre-strip"></div>
+
+      <div id="continueBanner" class="continue-banner">
+        <div id="bannerCover" class="banner-cover">▶</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.66rem;font-weight:900;color:var(--gold);letter-spacing:0.5px;">CONTINUAR A VER</div>
+          <div id="bannerTitle" style="font-weight:900;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+          <div id="bannerEp" style="font-size:0.76rem;color:var(--muted);"></div>
+        </div>
+        <button class="gold-ver-btn" onclick="switchNav('foryou')">▶ Ver</button>
+      </div>
+
+      <div id="homeGrid" class="catalog-grid"></div>
+    </main>
+
+    <!-- ABA 2: PARA VOCÊ (PLAYER IMERSIVO ESTILO 44128.jpg) -->
+    <main id="pagePlayer" class="player-view" style="display:none;">
+      <div id="mediaStage" class="media-stage"></div>
+      <div class="player-scrim"></div>
+
+      <div class="app-watermark">DoramaVerse Play</div>
+
+      <div class="player-top-bar">
+        <button class="round-icon-btn" onclick="switchNav('home')">←</button>
+        <div style="display:flex;gap:8px;">
+          <button class="pill-top-btn" onclick="toggleRatio()">⇄ <span id="ratioLabel">9:16</span></button>
+          <button class="pill-top-btn" onclick="openCreatorGate()">+ Vídeo</button>
+          <button class="pill-top-btn" onclick="toggleFullscreen()">⛶ Ecrã Inteiro</button>
+        </div>
+      </div>
+
+      <div id="emptyEpCenter" class="empty-ep-center">
+        <div id="playerKicker" style="font-size:0.74rem;font-weight:900;color:var(--gold);letter-spacing:0.8px;"></div>
+        <div id="playerEpHeading" style="font-size:1.22rem;font-weight:900;"></div>
+        <div id="playerEpSub" style="font-size:0.82rem;color:#d1d5db;"></div>
+        <button class="gold-ver-btn" style="padding:11px 20px;font-size:0.88rem;" onclick="openCreatorGate()">⚙ Colocar Link</button>
+      </div>
+
+      <aside class="side-rail">
+        <button class="rail-btn" onclick="likeCurrent()">
+          <span id="railHeart" class="rail-dot">♡</span>
+          <span id="railLikes">0</span>
+        </button>
+        <button class="rail-btn" onclick="openVipModal()">
+          <span class="rail-dot">⬇</span>
+          <span>VIP</span>
+        </button>
+        <button class="rail-btn" onclick="copyShareLink()">
+          <span class="rail-dot">🔗</span>
+          <span>Link</span>
+        </button>
+        <button class="rail-btn" onclick="openEpisodesModal()">
+          <span class="rail-dot">☰</span>
+          <span>Episódios</span>
+        </button>
+      </aside>
+
+      <div class="player-bottom-area">
+        <div class="series-box-card">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div id="playerCardCover" class="banner-cover">▶</div>
+            <div style="flex:1;min-width:0;">
+              <div id="playerCardTitle" style="font-weight:900;font-size:0.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+              <div style="display:flex;gap:5px;margin-top:3px;">
+                <span id="playerCardType" style="padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.12);font-size:0.68rem;font-weight:800;"></span>
+                <span id="playerCardGenre" style="padding:2px 7px;border-radius:6px;background:rgba(245,184,46,0.18);color:var(--gold);font-size:0.68rem;font-weight:800;"></span>
+              </div>
+              <div id="playerCardDesc" style="font-size:0.76rem;color:#d1d5db;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+            </div>
+          </div>
+          <div class="ver-agora-row">
+            <button class="btn-ver-agora" onclick="watchNow()">▶ Ver Agora</button>
+            <button class="btn-next-gold" onclick="nextEp(true)">⏭</button>
+          </div>
+        </div>
+
+        <div class="bottom-tools-row">
+          <button id="autoPlayBtn" class="btn-autoplay" onclick="toggleAutoPlay()">↻ Auto-Play: ON</button>
+          <button class="btn-keep-video" onclick="keepVideoFloating()">⬇ Ficar p/ Continuar</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ABA 3: MINHA (VIP + MAIS VOCÊ) -->
+    <main id="pageMine" class="home-view" style="display:none;">
+      <div class="panel-box">
+        <strong style="color:var(--gold);">👑 Acesso Exclusivo VIP</strong>
+        <p style="font-size:0.82rem;color:var(--muted);">Desbloqueie episódios exclusivos com seu código VIP individual.</p>
+        <button class="gold-ver-btn" onclick="openVipModal()">Inserir Código VIP</button>
+      </div>
+      <div class="panel-box">
+        <strong>💬 Mais Você & Área do Criador</strong>
+        <p style="font-size:0.82rem;color:var(--muted);">Gerencie títulos, capas, episódios, comentários e códigos VIP.</p>
+        <button class="btn-sm-dark" onclick="openCreatorGate()">Entrar na Área do Criador (1234)</button>
+      </div>
+    </main>
+
+    <!-- BARRA INFERIOR DE 5 ITENS -->
+    <nav class="bottom-nav-5">
+      <button id="navHome" class="nav5-btn active" onclick="switchNav('home')">
+        <span class="nav5-ico">🏠</span>
+        <span>Página</span>
+      </button>
+      <button id="navForYou" class="nav5-btn" onclick="switchNav('foryou')">
+        <span class="nav5-ico">▶</span>
+        <span>Para você</span>
+      </button>
+      <button id="navMine" class="nav5-btn" onclick="switchNav('mine')">
+        <span class="nav5-ico">🏷</span>
+        <span>Minha</span>
+      </button>
+      <button id="navInstall" class="nav5-btn" onclick="triggerInstall()">
+        <span class="nav5-ico">📱</span>
+        <span>Instalar</span>
+      </button>
+      <button id="navProfile" class="nav5-btn" onclick="openCreatorGate()">
+        <span class="nav5-ico">👤</span>
+        <span>Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const PREFIX = "doramaverse_dv_v18";
+    const TOP_TABS = [
+      "POPULAR",
+      "DORAMA",
+      "NOVELAS",
+      "FILMES",
+      "NOVELAS INDIANAS",
+      "NOVELAS MEXICANAS",
+      "NOVELAS TURCAS",
+      "SÉRIES",
+      "MINISSÉRIES",
+      "GRÁTIS",
+      "EXCLUSIVO"
+    ];
+    const GENRES = [
+      "Romance",
+      "Drama",
+      "Terror",
+      "Suspense",
+      "BL",
+      "Melodrama",
+      "Mistério",
+      "Vingança",
+      "Comédia",
+      "Ficção",
+      "Ação",
+      "Fantasia",
+      "Família"
+    ];
+    const TYPES = [
+      "Dorama",
+      "Novelas",
+      "Filmes",
+      "Novelas Indianas",
+      "Novelas Mexicanas",
+      "Novelas Turcas",
+      "Séries",
+      "Minisséries"
+    ];
+
+    const DEFAULT_ITEMS = [
+      {
+        id: "item-1",
+        type: "Dorama",
+        genre: "Romance",
+        title: "DoramaVerse - Destinos Cruzados",
+        description: "Doramas, novelas, séries, minisséries e histórias criadas com IA.",
+        cover: "",
+        published: true,
+        episodes: [
+          { number: 1, title: "Ep. 01 - Destinos Cruzados", url: "" },
+          { number: 2, title: "Ep. 02 - A Revelação", url: "" },
+          { number: 3, title: "Ep. 03 - Segredos", url: "" },
+          { number: 4, title: "Ep. 04 - O Encontro", url: "" },
+          { number: 5, title: "Ep. 05 - A Escolha", url: "" },
+          { number: 6, title: "Ep. 06 - Exclusivo VIP", url: "" }
+        ]
+      }
+    ];
+
+    let items = loadStore(PREFIX + "_items", DEFAULT_ITEMS);
+    let vipList = loadStore(PREFIX + "_vips", [
+      { code: "VIP2026", person: "Padrão", scope: "ALL", expiresAt: Date.now() + 365 * 86400000, revoked: false }
+    ]);
+    let sessionVip = loadStore(PREFIX + "_session_vip", null);
+    let state = loadStore(PREFIX + "_state", {
+      activeTab: "POPULAR",
+      activeGenre: "Todos",
+      activeId: "item-1",
+      resume: {},
+      autoNext: true,
+      ratio: "9:16"
+    });
+    let social = loadStore(PREFIX + "_social", { likes: {}, comments: {} });
+    let fullTheater = false;
+    let floatingMini = false;
+    let installPromptEvent = null;
+
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPromptEvent = e; });
+
+    function loadStore(k, fb) {
+      try {
+        const v = localStorage.getItem(k);
+        return v ? JSON.parse(v) : JSON.parse(JSON.stringify(fb));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fb));
+      }
+    }
+
+    function saveStore() {
+      localStorage.setItem(PREFIX + "_items", JSON.stringify(items));
+      localStorage.setItem(PREFIX + "_vips", JSON.stringify(vipList));
+      localStorage.setItem(PREFIX + "_session_vip", JSON.stringify(sessionVip));
+      localStorage.setItem(PREFIX + "_state", JSON.stringify(state));
+      localStorage.setItem(PREFIX + "_social", JSON.stringify(social));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function getCurrentItem() {
+      const pub = items.filter(x => x.published !== false);
+      const pool = pub.length ? pub : items;
+      const found = pool.find(x => x.id === state.activeId) || pool[0];
+      state.activeId = found.id;
+      return found;
+    }
+
+    function getCurrentEpIndex(item) {
+      const i = state.resume[item.id];
+      return (typeof i === "number" && i >= 0 && i < item.episodes.length) ? i : 0;
+    }
+
+    function isVipValid(itemId) {
+      if (!sessionVip || !sessionVip.code) return false;
+      const c = vipList.find(v => v.code.toUpperCase() === sessionVip.code.toUpperCase());
+      if (!c || c.revoked) return false;
+      if (c.expiresAt && Date.now() > c.expiresAt) return false;
+      return c.scope === "ALL" || c.scope === itemId;
+    }
+
+    function isEpBlocked(item, idx) {
+      return idx >= 5 && !isVipValid(item.id);
+    }
+
+    function buildEmbed(raw) {
+      if (!raw) return null;
+      const u = raw.trim();
+      let id = "";
+      const m1 = u.match(/youtube\.com\/watch\?v=([^&]+)/i);
+      const m2 = u.match(/youtu\.be\/([^?&]+)/i);
+      const m3 = u.match(/youtube\.com\/embed\/([^?&]+)/i);
+      const m4 = u.match(/youtube\.com\/shorts\/([^?&]+)/i);
+      if (m1) id = m1[1];
+      else if (m2) id = m2[1];
+      else if (m3) id = m3[1];
+      else if (m4) id = m4[1];
+      if (id) {
+        const ap = state.autoNext ? 1 : 0;
+        return { kind: "yt", src: `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&autoplay=${ap}` };
+      }
+      return { kind: "mp4", src: u };
+    }
+
+    function renderMedia(target, item, idx, mini) {
+      if (isEpBlocked(item, idx)) {
+        target.innerHTML = "";
+        return;
+      }
+      const ep = item.episodes[idx];
+      const emb = buildEmbed(ep ? ep.url : "");
+      if (!emb) {
+        target.innerHTML = "";
+        return;
+      }
+      if (emb.kind === "yt") {
+        target.innerHTML = `<iframe class="yt-frame" src="${emb.src}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        const ap = state.autoNext ? "autoplay" : "";
+        target.innerHTML = `<video src="${emb.src}" ${mini ? "" : "controls"} playsinline ${ap} onended="nextEp(false)"></video>`;
+      }
+    }
+
+    function switchNav(tab) {
+      document.getElementById("pageHome").style.display = tab === "home" ? "flex" : "none";
+      document.getElementById("pagePlayer").style.display = tab === "foryou" ? "flex" : "none";
+      document.getElementById("pageMine").style.display = tab === "mine" ? "flex" : "none";
+
+      document.getElementById("navHome").classList.toggle("active", tab === "home");
+      document.getElementById("navForYou").classList.toggle("active", tab === "foryou");
+      document.getElementById("navMine").classList.toggle("active", tab === "mine");
+
+      if (tab === "home") renderHome();
+      if (tab === "foryou") renderPlayer();
+    }
+
+    function renderHome() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+
+      const tabsEl = document.getElementById("topTabsStrip");
+      tabsEl.innerHTML = "";
+      TOP_TABS.forEach(t => {
+        const b = document.createElement("button");
+        b.className = "tab-link" + (state.activeTab === t ? " active" : "");
+        b.textContent = t;
+        b.onclick = () => { state.activeTab = t; saveStore(); renderHome(); };
+        tabsEl.appendChild(b);
+      });
+
+      const genreEl = document.getElementById("genreFilterStrip");
+      genreEl.innerHTML = "";
+      ["Todos", ...GENRES].forEach(g => {
+        const p = document.createElement("button");
+        p.className = "genre-pill" + (state.activeGenre === g ? " active" : "");
+        p.textContent = g;
+        p.onclick = () => { state.activeGenre = g; saveStore(); renderHome(); };
+        genreEl.appendChild(p);
+      });
+
+      const cur = getCurrentItem();
+      const curEp = cur.episodes[getCurrentEpIndex(cur)] || cur.episodes[0];
+      document.getElementById("bannerTitle").textContent = cur.title;
+      document.getElementById("bannerEp").textContent = curEp ? curEp.title : "Ep. 01";
+      document.getElementById("bannerCover").innerHTML = cur.cover ? `<img src="${cur.cover}" alt="" />` : "▶";
+
+      const grid = document.getElementById("homeGrid");
+      grid.innerHTML = "";
+      const filtered = items.filter(it => {
+        if (it.published === false) return false;
+        if (q && !it.title.toLowerCase().includes(q) && !(it.description || "").toLowerCase().includes(q)) return false;
+        if (state.activeGenre && state.activeGenre !== "Todos" && it.genre !== state.activeGenre) return false;
+        if (state.activeTab === "GRÁTIS") return true;
+        if (state.activeTab === "EXCLUSIVO") return it.episodes.length > 5;
+        if (state.activeTab !== "POPULAR" && (it.type || "").toUpperCase() !== state.activeTab) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 12px;font-size:0.86rem;">Nenhum título encontrado aqui.</div>`;
+        return;
+      }
+
+      filtered.forEach(it => {
+        const card = document.createElement("div");
+        card.className = "title-card";
+        card.innerHTML = `
+          <div class="title-card-poster">
+            ${it.cover ? `<img src="${it.cover}" alt="" />` : `<span style="font-size:1.6rem;color:var(--gold);">▶</span>`}
+            <span class="poster-badge">${it.type} • ${it.genre}</span>
+          </div>
+          <div class="title-card-body">
+            <div style="font-weight:900;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.title}</div>
+            <div style="font-size:0.72rem;color:var(--muted);">${it.episodes.length} episódio(s)</div>
+          </div>
+        `;
+        card.onclick = () => {
+          state.activeId = it.id;
+          saveStore();
+          switchNav("foryou");
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderPlayer() {
+      const item = getCurrentItem();
+      const idx = getCurrentEpIndex(item);
+      const ep = item.episodes[idx] || item.episodes[0];
+      const blocked = isEpBlocked(item, idx);
+      const pid = `${item.id}_${idx}`;
+      const likes = Number(social.likes[pid] || 0);
+
+      const pv = document.getElementById("pagePlayer");
+      pv.classList.toggle("ratio-16-9", state.ratio === "16:9");
+      pv.classList.toggle("is-fullscreen", fullTheater);
+      document.getElementById("ratioLabel").textContent = state.ratio;
+
+      const stage = document.getElementById("mediaStage");
+      const mini = document.getElementById("miniFloat");
+      const miniSlot = document.getElementById("miniFloatSlot");
+      const center = document.getElementById("emptyEpCenter");
+
+      if (blocked) {
+        stage.innerHTML = "";
+        mini.classList.remove("active");
+        center.style.display = "flex";
+        document.getElementById("playerKicker").textContent = "CONTEÚDO EXCLUSIVO VIP";
+        document.getElementById("playerEpHeading").textContent = ep ? ep.title : "Episódio VIP";
+        document.getElementById("playerEpSub").textContent = "Os primeiros 5 episódios são grátis! Desbloqueie com seu código VIP.";
+        openVipModal();
+      } else {
+        const hasUrl = Boolean(ep && ep.url && ep.url.trim());
+        center.style.display = hasUrl ? "none" : "flex";
+        document.getElementById("playerKicker").textContent = item.title.toUpperCase();
+        document.getElementById("playerEpHeading").textContent = ep ? ep.title : "Ep. 01";
+        document.getElementById("playerEpSub").textContent = `Adicione o link deste episódio no Painel do Criador (${item.episodes.length} ep.).`;
+
+        if (floatingMini && hasUrl) {
+          stage.innerHTML = "";
+          mini.classList.add("active");
+          renderMedia(miniSlot, item, idx, true);
+        } else {
+          mini.classList.remove("active");
+          renderMedia(stage, item, idx, false);
+        }
+      }
+
+      document.getElementById("railHeart").textContent = likes > 0 ? "♥" : "♡";
+      document.getElementById("railLikes").textContent = String(likes);
+      document.getElementById("playerCardCover").innerHTML = item.cover ? `<img src="${item.cover}" alt="" />` : "▶";
+      document.getElementById("playerCardTitle").textContent = item.title;
+      document.getElementById("playerCardType").textContent = item.type;
+      document.getElementById("playerCardGenre").textContent = item.genre;
+      document.getElementById("playerCardDesc").textContent = item.description || "";
+
+      const apBtn = document.getElementById("autoPlayBtn");
+      apBtn.textContent = state.autoNext ? "↻ Auto-Play: ON" : "↻ Auto-Play: OFF";
+      apBtn.classList.toggle("off", !state.autoNext);
+    }
+
+    function toggleRatio() {
+      state.ratio = state.ratio === "9:16" ? "16:9" : "9:16";
+      saveStore();
+      renderPlayer();
+    }
+
+    function toggleFullscreen() {
+      fullTheater = !fullTheater;
+      if (fullTheater) floatingMini = false;
+      renderPlayer();
+    }
+
+    function keepVideoFloating() {
+      floatingMini = true;
+      fullTheater = false;
+      renderPlayer();
+      toast("Vídeo fixado em Continuar!");
+    }
+
+    function expandMiniFloat() {
+      floatingMini = false;
+      renderPlayer();
+    }
+
+    function closeMiniFloat() {
+      floatingMini = false;
+      document.getElementById("miniFloatSlot").innerHTML = "";
+      renderPlayer();
+    }
+
+    function toggleAutoPlay() {
+      state.autoNext = !state.autoNext;
+      saveStore();
+      renderPlayer();
+      if (document.getElementById("maisVoceSheet").classList.contains("active")) renderCreatorSheet();
+    }
+
+    function nextEp(manual) {
+      const item = getCurrentItem();
+      const idx = getCurrentEpIndex(item);
+      if (idx + 1 < item.episodes.length) {
+        state.resume[item.id] = idx + 1;
+        saveStore();
+        renderPlayer();
+      } else if (manual) {
+        toast("Último episódio deste título.");
+      }
+    }
+
+    function watchNow() {
+      const item = getCurrentItem();
+      const ep = item.episodes[getCurrentEpIndex(item)];
+      if (!ep || !ep.url) {
+        openCreatorGate();
+        return;
+      }
+      fullTheater = true;
+      renderPlayer();
+    }
+
+    function likeCurrent() {
+      const item = getCurrentItem();
+      const idx = getCurrentEpIndex(item);
+      const pid = `${item.id}_${idx}`;
+      social.likes[pid] = Number(social.likes[pid] || 0) + 1;
+      saveStore();
+      renderPlayer();
+      if (document.getElementById("maisVoceSheet").classList.contains("active")) renderCreatorSheet();
+      toast("Curtido!");
+    }
+
+    function postComment() {
+      const item = getCurrentItem();
+      const idx = getCurrentEpIndex(item);
+      const pid = `${item.id}_${idx}`;
+      const author = (document.getElementById("mvNameInput").value || "").trim() || "Visitante";
+      const text = (document.getElementById("mvTextInput").value || "").trim();
+      if (!text) return;
+      if (!social.comments[pid]) social.comments[pid] = [];
+      social.comments[pid].unshift({ author, text });
+      document.getElementById("mvTextInput").value = "";
+      saveStore();
+      renderCreatorSheet();
+    }
+
+    function copyShareLink() {
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+      toast("Link copiado!");
+    }
+
+    function openVipModal() {
+      const item = getCurrentItem();
+      document.getElementById("vipModalStatus").textContent = isVipValid(item.id)
+        ? `VIP ativo (${sessionVip.code})`
+        : "";
+      document.getElementById("vipModal").classList.add("active");
+    }
+    function closeVipModal() { document.getElementById("vipModal").classList.remove("active"); }
+
+    function redeemVip() {
+      const code = (document.getElementById("vipCodeInput").value || "").trim().toUpperCase();
+      const found = vipList.find(v => v.code.toUpperCase() === code);
+      if (!found) { toast("Código VIP inválido."); return; }
+      if (found.revoked) { toast("Código VIP revogado."); return; }
+      if (found.expiresAt && Date.now() > found.expiresAt) { toast("Código VIP expirado."); return; }
+      sessionVip = { code: found.code };
+      saveStore();
+      closeVipModal();
+      renderPlayer();
+      toast("Episódios VIP desbloqueados!");
+    }
+
+    function openCreatorGate() {
+      document.getElementById("creatorGateModal").classList.add("active");
+    }
+    function closeCreatorGate() { document.getElementById("creatorGateModal").classList.remove("active"); }
+
+    function enterCreatorPanel() {
+      const pin = (document.getElementById("creatorPinInput").value || "").trim();
+      if (pin !== "1234") {
+        toast("Código incorreto. Use 1234.");
+        return;
+      }
+      document.getElementById("creatorPinInput").value = "";
+      closeCreatorGate();
+      renderCreatorSheet();
+      document.getElementById("maisVoceSheet").classList.add("active");
+    }
+
+    function closeMaisVoceSheet() {
+      document.getElementById("maisVoceSheet").classList.remove("active");
+      renderHome();
+      renderPlayer();
+    }
+
+    function openEpisodesModal() {
+      const item = getCurrentItem();
+      const cur = getCurrentEpIndex(item);
+      document.getElementById("epModalHeader").textContent = `${item.title} • Episódios`;
+      const list = document.getElementById("epModalList");
+      list.innerHTML = "";
+      item.episodes.forEach((ep, i) => {
+        const locked = isEpBlocked(item, i);
+        const row = document.createElement("div");
+        row.style.cssText = `padding:10px;border-radius:11px;background:#1c1c26;border:1px solid ${i===cur ? "var(--gold)" : "var(--border)"};display:flex;justify-content:space-between;align-items:center;cursor:pointer;`;
+        row.innerHTML = `<span style="font-size:0.84rem;font-weight:800;">${ep.title}</span><span style="font-size:0.7rem;font-weight:900;color:${locked ? "var(--gold)" : "#34d399"};">${locked ? "VIP" : "GRÁTIS"}</span>`;
+        row.onclick = () => {
+          state.resume[item.id] = i;
+          saveStore();
+          closeEpisodesModal();
+          renderPlayer();
+        };
+        list.appendChild(row);
+      });
+      document.getElementById("episodesModal").classList.add("active");
+    }
+    function closeEpisodesModal() { document.getElementById("episodesModal").classList.remove("active"); }
+
+    function triggerInstall() {
+      if (installPromptEvent) {
+        installPromptEvent.prompt();
+        installPromptEvent = null;
+      } else {
+        toast("No menu do navegador, toque em 'Adicionar à tela inicial'.");
+      }
+    }
+
+    function renderCreatorSheet() {
+      const item = getCurrentItem();
+      const idx = getCurrentEpIndex(item);
+      const ep = item.episodes[idx] || item.episodes[0];
+      const pid = `${item.id}_${idx}`;
+      const likes = Number(social.likes[pid] || 0);
+      const cmts = social.comments[pid] || [];
+
+      document.getElementById("mvPostName").textContent = ep ? ep.title : item.title;
+      document.getElementById("mvPostMeta").textContent = `${item.title} • ${item.type} • ${item.genre}`;
+      document.getElementById("mvLikeButton").textContent = `♥ ${likes}`;
+
+      const cBox = document.getElementById("mvCommentsBox");
+      cBox.innerHTML = "";
+      cmts.forEach(c => {
+        const d = document.createElement("div");
+        d.style.cssText = "background:#1c1c26;padding:7px 10px;border-radius:9px;font-size:0.8rem;";
+        d.innerHTML = `<strong>${c.author}:</strong> ${c.text}`;
+        cBox.appendChild(d);
+      });
+
+      const typeSel = document.getElementById("crTypeSelect");
+      typeSel.innerHTML = TYPES.map(t => `<option value="${t}">${t}</option>`).join("");
+      const genreSel = document.getElementById("crGenreSelect");
+      genreSel.innerHTML = GENRES.map(g => `<option value="${g}">${g}</option>`).join("");
+
+      const sel = document.getElementById("crSelectTitle");
+      const prev = sel.value || item.id;
+      sel.innerHTML = items.map(it => `<option value="${it.id}">${it.title}</option>`).join("");
+      sel.value = items.some(x => x.id === prev) ? prev : item.id;
+      loadCreatorFields();
+
+      const scopeSel = document.getElementById("vipAccessScope");
+      scopeSel.innerHTML = `<option value="ALL">Todos os títulos</option>` + items.map(it => `<option value="${it.id}">${it.title}</option>`).join("");
+
+      const vBox = document.getElementById("vipListBox");
+      vBox.innerHTML = "";
+      vipList.forEach(v => {
+        const row = document.createElement("div");
+        row.style.cssText = "background:#1c1c26;padding:8px 10px;border-radius:10px;font-size:0.78rem;display:flex;justify-content:space-between;align-items:center;";
+        row.innerHTML = `<div><strong style="color:var(--gold);">${v.code}</strong> • ${v.person} (${v.revoked ? "Revogado" : "Ativo"})</div>${!v.revoked ? `<button class="btn-sm-red" onclick="revokeVipCode('${v.code}')">Revogar</button>` : ""}`;
+        vBox.appendChild(row);
+      });
+
+      const pubBox = document.getElementById("publishControlList");
+      pubBox.innerHTML = "";
+      items.forEach(it => {
+        const on = it.published !== false;
+        const r = document.createElement("div");
+        r.style.cssText = "background:#1c1c26;padding:8px 10px;border-radius:10px;font-size:0.8rem;display:flex;justify-content:space-between;align-items:center;";
+        r.innerHTML = `<span>${it.title}</span><button class="btn-sm-dark" onclick="togglePublishItem('${it.id}')">${on ? "Tirar do Ar" : "Publicar"}</button>`;
+        pubBox.appendChild(r);
+      });
+
+      document.getElementById("crAutoToggle").textContent = state.autoNext ? "Ativado" : "Desativado";
+    }
+
+    function loadCreatorFields() {
+      const it = items.find(x => x.id === document.getElementById("crSelectTitle").value) || items[0];
+      if (!it) return;
+      document.getElementById("crTypeSelect").value = it.type || TYPES[0];
+      document.getElementById("crGenreSelect").value = it.genre || GENRES[0];
+      document.getElementById("crTitleInput").value = it.title || "";
+      document.getElementById("crDescInput").value = it.description || "";
+      document.getElementById("crCoverInput").value = it.cover || "";
+      document.getElementById("crQtyInput").value = it.episodes.length;
+
+      const epSel = document.getElementById("crEpSelect");
+      epSel.innerHTML = it.episodes.map((e, i) => `<option value="${i}">Ep. ${e.number || (i + 1)} — ${e.title}</option>`).join("");
+      loadEpisodeFields();
+    }
+
+    function loadEpisodeFields() {
+      const it = items.find(x => x.id === document.getElementById("crSelectTitle").value) || items[0];
+      if (!it) return;
+      const i = parseInt(document.getElementById("crEpSelect").value || "0", 10);
+      const ep = it.episodes[i] || { number: i + 1, title: "", url: "" };
+      document.getElementById("crEpNumInput").value = ep.number || (i + 1);
+      document.getElementById("crEpTitleInput").value = ep.title || "";
+      document.getElementById("crEpUrlInput").value = ep.url || "";
+    }
+
+    function createNewTitle() {
+      const type = document.getElementById("crTypeSelect").value || TYPES[0];
+      const genre = document.getElementById("crGenreSelect").value || GENRES[0];
+      const title = (document.getElementById("crTitleInput").value || "").trim() || `Novo ${type}`;
+      const description = (document.getElementById("crDescInput").value || "").trim();
+      const cover = (document.getElementById("crCoverInput").value || "").trim();
+      const qty = Math.max(1, Math.min(300, parseInt(document.getElementById("crQtyInput").value || "6", 10)));
+      const eps = Array.from({ length: qty }, (_, i) => ({ number: i + 1, title: `Ep. ${String(i + 1).padStart(2, "0")}`, url: "" }));
+      const obj = { id: "item-" + Date.now(), type, genre, title, description, cover, published: true, episodes: eps };
+      items.unshift(obj);
+      state.activeId = obj.id;
+      saveStore();
+      renderCreatorSheet();
+      toast("Título adicionado!");
+    }
+
+    function saveTitleAndCover() {
+      const it = items.find(x => x.id === document.getElementById("crSelectTitle").value);
+      if (!it) return;
+      it.type = document.getElementById("crTypeSelect").value;
+      it.genre = document.getElementById("crGenreSelect").value;
+      const t = (document.getElementById("crTitleInput").value || "").trim();
+      if (t) it.title = t;
+      it.description = (document.getElementById("crDescInput").value || "").trim();
+      it.cover = (document.getElementById("crCoverInput").value || "").trim();
+      saveStore();
+      renderCreatorSheet();
+      toast("Salvo!");
+    }
+
+    function clearTitleCover() {
+      const it = items.find(x => x.id === document.getElementById("crSelectTitle").value);
+      if (!it) return;
+      it.cover = "";
+      document.getElementById("crCoverInput").value = "";
+      saveStore();
+      toast("Capa excluída.");
+    }
+
+    function removeTitle() {
+      if (items.length <= 1) { toast("Mantenha ao menos 1 título."); return; }
+      const id = document.getElementById("crSelectTitle").value;
+      items = items.filter(x => x.id !== id);
+      state.activeId = items[0].id;
+      saveStore();
+      renderCreatorSheet();
+      toast("Título excluído.");
+    }
+
+    function setEpisodesQty() {
+      const it = items.find(x => x.id === document.getElementById("crSelectTitle").value);
+      if (!it) return;
+      const q = Math.max(1, Math.min(300, parseInt(document.getElementById("crQtyInput").value || "1", 10)));
+      while (it.episodes.length < q) {
+        const n = it.episodes.length + 1;
+        it.episodes.push({ number: n, title: `Ep. ${String(n).padStart(2, "0")}`, url: "" });
+      }
+      if (it.episodes.length > q) it.episodes = it.episodes.slice(0, q);
+      saveStore();
+      renderCreatorSheet();
+      toast(`Total: ${q} episódios.`);
+    }
+
+    function addEpisode() {
+      const it = items.find(x => x.id === document.getElementById("crSelectTitle").value);
+      if (!it) return;
+      const n = it.episodes.length + 1;
+      it.episodes.push({ number: n, title: `Ep. ${String(n).padStart(2, "0")}`, url: "" });
+      saveStore();
+      renderCreatorSheet();
+      toast("Episódio adicionado.");
+    }
+
+    function saveEpisode() {
+      const it = items.find(x => x.id === document.getElementById("crSelectTitle").value);
+      if (!it) return;
+      const i = parseInt(document.getElementById("crEpSelect").value || "0", 10);
+      const ep = it.episodes[i];
+      if (!ep) return;
+      ep.number = Math.max(1, parseInt(document.getElementById("crEpNumInput").value || String(i + 1), 10));
+      ep.title = (document.getElementById("crEpTitleInput").value || "").trim() || `Ep. ${ep.number}`;
+      ep.url = (document.getElementById("crEpUrlInput").value || "").trim();
+      saveStore();
+      renderCreatorSheet();
+      toast("Episódio salvo!");
+    }
+
+    function deleteEpisodeVideo() {
+      const it = items.find(x => x.id === document.getElementById("crSelectTitle").value);
+      if (!it) return;
+      const i = parseInt(document.getElementById("crEpSelect").value || "0", 10);
+      if (!it.episodes[i]) return;
+      it.episodes[i].url = "";
+      document.getElementById("crEpUrlInput").value = "";
+      saveStore();
+      toast("Vídeo excluído.");
+    }
+
+    function generateVipCode() {
+      const person = (document.getElementById("vipPersonName").value || "").trim() || "Cliente VIP";
+      const days = Math.max(1, parseInt(document.getElementById("vipValidDays").value || "30", 10));
+      const scope = document.getElementById("vipAccessScope").value || "ALL";
+      const code = "VIP-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      vipList.unshift({ code, person, scope, expiresAt: Date.now() + days * 86400000, revoked: false });
+      document.getElementById("vipPersonName").value = "";
+      saveStore();
+      renderCreatorSheet();
+      toast(`Código gerado: ${code}`);
+    }
+
+    function revokeVipCode(code) {
+      const v = vipList.find(x => x.code === code);
+      if (!v) return;
+      v.revoked = true;
+      if (sessionVip && sessionVip.code === code) sessionVip = null;
+      saveStore();
+      renderCreatorSheet();
+      toast("Código revogado.");
+    }
+
+    function togglePublishItem(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      it.published = it.published === false ? true : false;
+      saveStore();
+      renderCreatorSheet();
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
